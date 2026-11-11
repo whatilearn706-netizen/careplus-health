@@ -58,10 +58,11 @@ export const DoctorList: React.FC<DoctorListProps> = ({ onOpenMobileFilters }) =
             className="font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-brand-500 cursor-pointer"
           >
             <option value="recommended">Recommended & Verified</option>
+            <option value="distance">Nearest to Me (GPS Distance)</option>
             <option value="rating">Highest Patient Rating</option>
             <option value="experience">Years of Experience</option>
-            <option value="fee-asc">Fee: Low to High</option>
-            <option value="fee-desc">Fee: High to Low</option>
+            <option value="fee-asc">Fee (₹): Low to High</option>
+            <option value="fee-desc">Fee (₹): High to Low</option>
           </select>
         </div>
       </div>

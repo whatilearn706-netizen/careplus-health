@@ -106,7 +106,7 @@ export const MyAppointmentsModal: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span>
-                        Mode: <strong>{apt.type}</strong> (${apt.totalFee} fee)
+                        Mode: <strong>{apt.type}</strong> (₹{apt.totalFee} fee)
                       </span>
                     </div>
 

@@ -2,56 +2,66 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
 
-describe('CarePlus+ Healthcare Doctor Discovery & Booking Platform', () => {
+describe('CarePlus+ Healthcare Doctor Discovery & Booking Platform (India)', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('renders header, hero search, and doctor listings', () => {
+  it('renders header, Indian emergency hotline (108/112), and Indian doctor listings', () => {
     render(<App />);
 
     // Brand check
     expect(screen.getAllByText(/CarePlus/i).length).toBeGreaterThan(0);
 
-    // Emergency hotline check
-    expect(screen.getAllByText(/1-800-555-0199/i).length).toBeGreaterThan(0);
+    // Emergency hotline check (108 / 112)
+    expect(screen.getAllByText(/108/i).length).toBeGreaterThan(0);
 
     // Search bar check
-    const searchInput = screen.getByPlaceholderText(/Search by Doctor name, Specialty/i);
+    const searchInput = screen.getByPlaceholderText(/Search Doctor name, Specialty/i);
     expect(searchInput).toBeDefined();
 
-    // Doctor cards rendered
-    expect(screen.getByText('Dr. Sarah Jenkins, MD')).toBeDefined();
-    expect(screen.getByText('Dr. Aravind Nair, MD')).toBeDefined();
-    expect(screen.getByText('Dr. Elena Rostova')).toBeDefined();
+    // Indian Doctor cards rendered
+    expect(screen.getByText('Dr. Arun K. Sharma, MD, DM')).toBeDefined();
+    expect(screen.getByText('Dr. Priya Nambiar, MD, DNB')).toBeDefined();
+    expect(screen.getByText('Dr. Vikramaditya Singh, MS, MCh')).toBeDefined();
+
+    // Indian Rupee check
+    expect(screen.getAllByText(/₹1000/i).length).toBeGreaterThan(0);
+  });
+
+  it('has Use My Current Location button and allows GPS triggering', () => {
+    render(<App />);
+
+    const locationBtns = screen.getAllByRole('button', { name: /Use My/i });
+    expect(locationBtns.length).toBeGreaterThan(0);
   });
 
   it('filters doctors by search term', () => {
     render(<App />);
 
-    const searchInput = screen.getByPlaceholderText(/Search by Doctor name, Specialty/i);
-    fireEvent.change(searchInput, { target: { value: 'Jenkins' } });
+    const searchInput = screen.getByPlaceholderText(/Search Doctor name, Specialty/i);
+    fireEvent.change(searchInput, { target: { value: 'Sharma' } });
 
-    // Should only match Dr. Sarah Jenkins
-    expect(screen.getByText('Dr. Sarah Jenkins, MD')).toBeDefined();
-    expect(screen.queryByText('Dr. Aravind Nair, MD')).toBeNull();
+    // Should match Dr. Arun K. Sharma
+    expect(screen.getByText('Dr. Arun K. Sharma, MD, DM')).toBeDefined();
+    expect(screen.queryByText('Dr. Priya Nambiar, MD, DNB')).toBeNull();
   });
 
-  it('opens doctor detail modal showing timing, hospital serving, reviews and fees', () => {
+  it('opens doctor detail modal showing timing, hospital serving, reviews and fees in INR', () => {
     render(<App />);
 
-    // Click on Dr. Sarah Jenkins "Profile & Reviews" button
+    // Click on Dr. Arun K. Sharma "Profile & Reviews" button
     const profileButtons = screen.getAllByRole('button', { name: /Profile & Reviews/i });
     fireEvent.click(profileButtons[0]);
 
-    // Check modal displays detailed hospital info
+    // Check modal displays detailed hospital info and IST hours
     expect(screen.getByText(/Hospitals & Clinics Where Doctor is Serving/i)).toBeDefined();
     expect(screen.getByText(/Weekly OPD Timings & Consultation Hours/i)).toBeDefined();
-    expect(screen.getByText(/Consultation Fees & Follow-up Policy/i)).toBeDefined();
+    expect(screen.getByText(/Consultation Fees \(INR\) & Follow-up Policy/i)).toBeDefined();
     expect(screen.getAllByText(/Patient Reviews/i).length).toBeGreaterThan(0);
   });
 
-  it('opens booking modal and generates an allotment token pass', () => {
+  it('opens booking modal and generates an allotment token pass in IST with ₹ fee', () => {
     render(<App />);
 
     // Click "Book Slot Allotment" on first doctor card
@@ -63,11 +73,11 @@ describe('CarePlus+ Healthcare Doctor Discovery & Booking Platform', () => {
 
     // Fill patient details
     const nameInput = screen.getByPlaceholderText(/e\.g\. Michael Scott/i);
-    fireEvent.change(nameInput, { target: { value: 'Jane Doe' } });
+    fireEvent.change(nameInput, { target: { value: 'Anand Kumar' } });
 
-    // Select an available slot: find button containing "AM" or "PM" that is not disabled
+    // Select an available slot: find button containing "IST" or "AM" or "PM" that is not disabled
     const slotButtons = screen.getAllByRole('button').filter(
-      (b) => !b.hasAttribute('disabled') && (b.textContent?.includes('AM') || b.textContent?.includes('PM'))
+      (b) => !b.hasAttribute('disabled') && (b.textContent?.includes('IST') || b.textContent?.includes('AM'))
     );
     expect(slotButtons.length).toBeGreaterThan(0);
     fireEvent.click(slotButtons[0]);
@@ -79,7 +89,7 @@ describe('CarePlus+ Healthcare Doctor Discovery & Booking Platform', () => {
     // Should open the Allotment Pass modal
     expect(screen.getByText(/Appointment Confirmed & Token Allotted/i)).toBeDefined();
     expect(screen.getByText(/Hospital OPD Allotment Token/i)).toBeDefined();
-    expect(screen.getByText(/Jane Doe/i)).toBeDefined();
+    expect(screen.getByText(/Anand Kumar/i)).toBeDefined();
   });
 
   it('opens Symptom Guide and filters by health condition', () => {
@@ -95,9 +105,9 @@ describe('CarePlus+ Healthcare Doctor Discovery & Booking Platform', () => {
     const skinGroup = screen.getByText(/Skin, Hair & Allergies/i);
     fireEvent.click(skinGroup);
 
-    // Doctor list should now show dermatologist
-    expect(screen.getByText('Dr. Elena Rostova')).toBeDefined();
-    expect(screen.queryByText('Dr. Sarah Jenkins, MD')).toBeNull();
+    // Doctor list should now show dermatologist Dr. Priya Nambiar
+    expect(screen.getByText('Dr. Priya Nambiar, MD, DNB')).toBeDefined();
+    expect(screen.queryByText('Dr. Arun K. Sharma, MD, DM')).toBeNull();
   });
 
   it('opens My Appointments modal and displays the initial booking', () => {
@@ -107,18 +117,18 @@ describe('CarePlus+ Healthcare Doctor Discovery & Booking Platform', () => {
     fireEvent.click(myAptButtons[0]);
 
     expect(screen.getByText(/My Booked Appointments/i)).toBeDefined();
-    expect(screen.getByText(/Alex Morgan/i)).toBeDefined();
-    expect(screen.getByText(/CP-CAR-408/i)).toBeDefined();
+    expect(screen.getByText(/Rohan Verma/i)).toBeDefined();
+    expect(screen.getByText(/CP-BLR-408/i)).toBeDefined();
   });
 
-  it('opens Hospital Directory modal with hospital details and facilities', () => {
+  it('opens Hospital Directory modal with Indian hospital hubs and facilities', () => {
     render(<App />);
 
     const hospitalBtns = screen.getAllByRole('button', { name: /Hospitals & Clinics/i });
     fireEvent.click(hospitalBtns[0]);
 
     expect(screen.getByText(/Partner Hospital & Clinic Network/i)).toBeDefined();
-    expect(screen.getAllByText(/Metro City Super Speciality Hospital/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/St. Jude Memorial Health Centre/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Apollo Hospital & Heart Center/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Manipal Hospital & Super Speciality/i).length).toBeGreaterThan(0);
   });
 });

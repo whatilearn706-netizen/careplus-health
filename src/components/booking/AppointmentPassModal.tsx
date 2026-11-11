@@ -164,7 +164,7 @@ export const AppointmentPassModal: React.FC = () => {
               OPD Protocol & Fee Collection
             </p>
             <p className="text-[11px] text-amber-800 leading-relaxed">
-              Consultation fee of <strong>${apt.totalFee}</strong> will be collected at the hospital counter. Please arrive 15 minutes before your time slot for vital sign checks (BP, temperature, pulse).
+              Consultation fee of <strong>₹{apt.totalFee}</strong> will be collected at the hospital counter. Please arrive 15 minutes before your time slot (IST) for vitals check (BP, pulse, temperature) and token verification.
             </p>
           </div>
         </div>

@@ -2,718 +2,560 @@ import { Doctor } from '../types/doctor';
 
 export const DOCTORS: Doctor[] = [
   {
-    id: 'doc-sarah-jenkins',
-    name: 'Dr. Sarah Jenkins, MD',
-    gender: 'Female',
-    avatarUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
+    id: 'doc-arun-sharma',
+    name: 'Dr. Arun K. Sharma, MD, DM',
+    gender: 'Male',
+    avatarUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
     specialtyId: 'cardiology',
-    specialtyName: 'Interventional Cardiology',
-    qualifications: ['MBBS', 'MD (Cardiology)', 'FACC (Fellow American College of Cardiology)'],
-    experienceYears: 16,
+    specialtyName: 'Interventional Cardiology & Heart Failure',
+    qualifications: ['MBBS (AIIMS New Delhi)', 'MD - Medicine', 'DM - Cardiology', 'FACC'],
+    experienceYears: 18,
     rating: 4.9,
-    reviewCount: 148,
-    languages: ['English', 'Spanish'],
-    about: 'Dr. Sarah Jenkins is an acclaimed interventional cardiologist with over 16 years of expertise in preventative cardiology, coronary angioplasty, heart failure management, and hypertension treatments. Known for her patient-centered listening and evidence-based approach.',
-    primaryHospitalId: 'metro-super-speciality',
+    reviewCount: 342,
+    languages: ['Hindi', 'English', 'Punjabi'],
+    about: 'Senior Consultant Interventional Cardiologist trained at AIIMS New Delhi. Expert in complex coronary angioplasty, hypertension management, preventive cardiac screening, and cardiac pacemaker implants.',
+    primaryHospitalId: 'apollo-hospital-bannerghatta',
     hospitalsServing: [
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
         department: 'Cardiology Center of Excellence',
-        roomNumber: 'OPD Suite 304, 3rd Floor',
+        roomNumber: 'OPD Chamber 204, 2nd Floor',
         opdDays: 'Mon, Tue, Thu, Fri',
-        consultationFee: 120
+        consultationFee: 1000
       },
       {
-        hospitalId: 'apollo-apex-hospital',
-        hospitalName: 'Apex Care Multi-Speciality Institute',
-        department: 'Cardiovascular Wing',
-        roomNumber: 'Consultation Room B-12',
+        hospitalId: 'manipal-hospital-hal',
+        hospitalName: 'Manipal Hospital & Super Speciality',
+        department: 'Cardiac Sciences Wing',
+        roomNumber: 'OPD Suite 312, Block A',
         opdDays: 'Wed, Sat',
-        consultationFee: 140
+        consultationFee: 1100
       }
     ],
     timings: [
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        roomNumber: 'OPD Suite 304',
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
+        roomNumber: 'OPD Chamber 204',
         days: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
-        timeRange: '09:00 AM - 01:30 PM',
+        timeRange: '09:30 AM - 01:30 PM IST',
         period: 'Morning',
-        sessionNote: 'Walk-ins & scheduled token allotments'
+        sessionNote: 'Walk-ins & CarePlus digital token priority'
       },
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        roomNumber: 'OPD Suite 304',
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
+        roomNumber: 'OPD Chamber 204',
         days: ['Monday', 'Thursday'],
-        timeRange: '04:00 PM - 07:30 PM',
+        timeRange: '05:00 PM - 08:30 PM IST',
         period: 'Evening',
-        sessionNote: 'Post-work evening consultations'
+        sessionNote: 'Evening consultation for working professionals'
       },
       {
-        hospitalId: 'apollo-apex-hospital',
-        hospitalName: 'Apex Care Multi-Speciality Institute',
-        roomNumber: 'Consultation Room B-12',
+        hospitalId: 'manipal-hospital-hal',
+        hospitalName: 'Manipal Hospital & Super Speciality',
+        roomNumber: 'OPD Suite 312',
         days: ['Wednesday', 'Saturday'],
-        timeRange: '10:00 AM - 02:00 PM',
+        timeRange: '10:00 AM - 02:00 PM IST',
         period: 'Morning',
-        sessionNote: 'Advanced diagnostic reviews'
+        sessionNote: 'Echo & Holter review clinic'
       }
     ],
     consultationFee: {
-      inPersonFee: 120,
-      videoFee: 85,
+      inPersonFee: 1000,
+      videoFee: 700,
       followUpFreeDays: 7
     },
     reviews: [
       {
         id: 'rev-1',
-        patientName: 'Robert Vance',
+        patientName: 'Rajesh Venkataraman',
+        city: 'Bengaluru',
         date: '3 days ago',
         rating: 5,
         verifiedPatient: true,
-        waitTime: '< 10 mins',
+        waitTime: '< 15 mins',
         treatmentOutcome: 'Excellent',
-        comment: 'Dr. Jenkins took immediate time to review my ECG and blood pressure readings. She explained my condition in clear terms without panic. My chest tightness has resolved completely after her prescribed medication.',
-        helpfulCount: 34
+        comment: 'Dr. Arun explained my father\'s angiography report very calmly in both Hindi and English. He avoided unnecessary stenting and controlled his BP with medication. Token system was very quick at Apollo counter.',
+        helpfulCount: 45
       },
       {
         id: 'rev-2',
-        patientName: 'Eleanor Martinez',
+        patientName: 'Sunita Mehra',
+        city: 'Delhi NCR',
         date: '2 weeks ago',
         rating: 5,
         verifiedPatient: true,
         waitTime: '15 mins',
         treatmentOutcome: 'Excellent',
-        comment: 'Very polite, extremely knowledgeable. The hospital OPD allotment was seamless, token was called right on time.',
-        helpfulCount: 19
+        comment: 'Great doctor with AIIMS background. Very polite and patient. Fee is completely justified for his expertise.',
+        helpfulCount: 28
       }
     ],
-    nextAvailableSlot: 'Today at 03:30 PM',
+    nextAvailableSlot: 'Today at 05:30 PM IST',
     isVerified: true,
     isTopRated: true
   },
   {
-    id: 'doc-aravind-nair',
-    name: 'Dr. Aravind Nair, MD',
-    gender: 'Male',
-    avatarUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
-    specialtyId: 'neurology',
-    specialtyName: 'Neurology & Stroke Care',
-    qualifications: ['MBBS', 'DM (Neurology)', 'Fellowship in Headache Medicine'],
-    experienceYears: 14,
-    rating: 4.8,
-    reviewCount: 112,
-    languages: ['English', 'Hindi', 'Malayalam'],
-    about: 'Specialist in migraine alleviation, chronic headaches, nerve pain, neuropathy, and movement disorders. Dr. Nair emphasizes comprehensive neurological assessment and personalized rehabilitation protocols.',
-    primaryHospitalId: 'metro-super-speciality',
+    id: 'doc-priya-nambiar',
+    name: 'Dr. Priya Nambiar, MD, DNB',
+    gender: 'Female',
+    avatarUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
+    specialtyId: 'dermatology',
+    specialtyName: 'Clinical Dermatology & Cosmetology',
+    qualifications: ['MBBS (CMC Vellore)', 'MD (Dermatology)', 'Fellowship in Trichology'],
+    experienceYears: 13,
+    rating: 4.9,
+    reviewCount: 280,
+    languages: ['English', 'Hindi', 'Malayalam', 'Kannada'],
+    about: 'Specialist in stubborn acne, eczema, fungal infections, scalp disorders, and laser therapies. Graduated with honors from CMC Vellore, focuses on evidence-based, steroid-free skin protocols.',
+    primaryHospitalId: 'manipal-hospital-hal',
     hospitalsServing: [
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        department: 'Neurosciences Institute',
-        roomNumber: 'Room 412, 4th Floor',
-        opdDays: 'Mon, Wed, Fri',
-        consultationFee: 110
-      },
-      {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        department: 'Neurology Clinic',
-        roomNumber: 'Cabin 204',
-        opdDays: 'Tue, Thu, Sat',
-        consultationFee: 95
+        hospitalId: 'manipal-hospital-hal',
+        hospitalName: 'Manipal Hospital & Super Speciality',
+        department: 'Dermatology & Skin Clinic',
+        roomNumber: 'Cabin 108, Ground Floor',
+        opdDays: 'Mon - Fri',
+        consultationFee: 800
       }
     ],
     timings: [
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        roomNumber: 'Room 412',
-        days: ['Monday', 'Wednesday', 'Friday'],
-        timeRange: '10:00 AM - 02:00 PM',
+        hospitalId: 'manipal-hospital-hal',
+        hospitalName: 'Manipal Hospital & Super Speciality',
+        roomNumber: 'Cabin 108',
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        timeRange: '10:00 AM - 01:30 PM IST',
         period: 'Morning'
       },
       {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        roomNumber: 'Cabin 204',
-        days: ['Tuesday', 'Thursday', 'Saturday'],
-        timeRange: '03:00 PM - 07:00 PM',
+        hospitalId: 'manipal-hospital-hal',
+        hospitalName: 'Manipal Hospital & Super Speciality',
+        roomNumber: 'Cabin 108',
+        days: ['Tuesday', 'Thursday'],
+        timeRange: '04:30 PM - 07:30 PM IST',
         period: 'Evening'
       }
     ],
     consultationFee: {
-      inPersonFee: 110,
-      videoFee: 75,
-      followUpFreeDays: 5
-    },
-    reviews: [
-      {
-        id: 'rev-3',
-        patientName: 'David Chen',
-        date: '1 week ago',
-        rating: 5,
-        verifiedPatient: true,
-        waitTime: '20 mins',
-        treatmentOutcome: 'Excellent',
-        comment: 'Had severe recurring migraines for 2 years. Dr. Nair corrected my prescription and provided lifestyle tracking. In just one month, frequency dropped significantly.',
-        helpfulCount: 22
-      }
-    ],
-    nextAvailableSlot: 'Tomorrow at 10:15 AM',
-    isVerified: true,
-    isTopRated: true
-  },
-  {
-    id: 'doc-elena-rostova',
-    name: 'Dr. Elena Rostova',
-    gender: 'Female',
-    avatarUrl: 'https://images.unsplash.com/photo-1594824813571-638f026385a4?auto=format&fit=crop&w=400&q=80',
-    specialtyId: 'dermatology',
-    specialtyName: 'Dermatology & Aesthetic Medicine',
-    qualifications: ['MBBS', 'MD (Dermatology)', 'Board Certified Dermatologist'],
-    experienceYears: 11,
-    rating: 4.9,
-    reviewCount: 204,
-    languages: ['English', 'Russian'],
-    about: 'Dr. Rostova specializes in clinical dermatology, stubborn acne, fungal infections, eczema, hair loss/PRP therapies, and laser skin treatments. Known for gentle, highly effective medical care.',
-    primaryHospitalId: 'st-jude-memorial',
-    hospitalsServing: [
-      {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        department: 'Dermatology & Cosmetology',
-        roomNumber: 'Clinic 108, 1st Floor',
-        opdDays: 'Mon - Fri',
-        consultationFee: 85
-      },
-      {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        department: 'Skin & Laser Suite',
-        roomNumber: 'Suite 3',
-        opdDays: 'Saturday',
-        consultationFee: 90
-      }
-    ],
-    timings: [
-      {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        roomNumber: 'Clinic 108',
-        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        timeRange: '09:30 AM - 01:00 PM',
-        period: 'Morning'
-      },
-      {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        roomNumber: 'Suite 3',
-        days: ['Saturday'],
-        timeRange: '11:00 AM - 04:00 PM',
-        period: 'Afternoon'
-      }
-    ],
-    consultationFee: {
-      inPersonFee: 85,
-      videoFee: 60,
+      inPersonFee: 800,
+      videoFee: 600,
       followUpFreeDays: 7
     },
     reviews: [
       {
-        id: 'rev-4',
-        patientName: 'Sophia Miller',
+        id: 'rev-3',
+        patientName: 'Ananya Deshmukh',
+        city: 'Mumbai',
         date: '5 days ago',
         rating: 5,
         verifiedPatient: true,
         waitTime: '< 10 mins',
         treatmentOutcome: 'Excellent',
-        comment: 'Cured my persistent contact dermatitis when other treatments failed. Clear instructions and zero unnecessary product pushes.',
-        helpfulCount: 41
+        comment: 'Cured my severe contact dermatitis in 2 weeks without expensive creams. Very gentle consultation.',
+        helpfulCount: 38
       }
     ],
-    nextAvailableSlot: 'Today at 05:00 PM',
+    nextAvailableSlot: 'Today at 04:30 PM IST',
     isVerified: true,
     isTopRated: true
   },
   {
-    id: 'doc-marcus-thorne',
-    name: 'Dr. Marcus Thorne, MS, FRCS',
+    id: 'doc-vikram-singh',
+    name: 'Dr. Vikramaditya Singh, MS, MCh',
     gender: 'Male',
     avatarUrl: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80',
     specialtyId: 'orthopedics',
-    specialtyName: 'Orthopedic Surgery & Joint Replacement',
-    qualifications: ['MBBS', 'MS (Ortho)', 'FRCS (Orthopedic Surgery, UK)'],
+    specialtyName: 'Orthopaedics & Joint Replacement',
+    qualifications: ['MBBS (PGI Chandigarh)', 'MS (Orthopaedics)', 'Fellow in Knee & Hip Arthroplasty (UK)'],
     experienceYears: 19,
     rating: 4.8,
-    reviewCount: 165,
-    languages: ['English', 'German'],
-    about: 'Expert in knee and hip joint replacements, arthroscopic knee surgeries, sports ligament tears (ACL/MCL), and acute spinal back pain rehabilitation.',
-    primaryHospitalId: 'apollo-apex-hospital',
+    reviewCount: 310,
+    languages: ['Hindi', 'English', 'Punjabi'],
+    about: 'Renowned joint replacement specialist specializing in robotic knee surgery, arthroscopy, sports ligament repair (ACL), and chronic slip disc spine care.',
+    primaryHospitalId: 'fortis-memorial-gurugram',
     hospitalsServing: [
       {
-        hospitalId: 'apollo-apex-hospital',
-        hospitalName: 'Apex Care Multi-Speciality Institute',
-        department: 'Center for Bone & Joint Care',
-        roomNumber: 'Suite 215, 2nd Floor',
+        hospitalId: 'fortis-memorial-gurugram',
+        hospitalName: 'Fortis Memorial Research Institute (FMRI)',
+        department: 'Bone & Joint Institute',
+        roomNumber: 'Chamber 114, Block B',
         opdDays: 'Mon, Tue, Wed, Fri',
-        consultationFee: 130
+        consultationFee: 1200
       },
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        department: 'Trauma & Ortho OPD',
-        roomNumber: 'Cabin 110',
+        hospitalId: 'max-super-speciality-saket',
+        hospitalName: 'Max Super Speciality Hospital',
+        department: 'Orthopaedic OPD Suite',
+        roomNumber: 'Room 205',
         opdDays: 'Thursday, Saturday',
-        consultationFee: 125
+        consultationFee: 1100
       }
     ],
     timings: [
       {
-        hospitalId: 'apollo-apex-hospital',
-        hospitalName: 'Apex Care Multi-Speciality Institute',
-        roomNumber: 'Suite 215',
+        hospitalId: 'fortis-memorial-gurugram',
+        hospitalName: 'Fortis Memorial Research Institute (FMRI)',
+        roomNumber: 'Chamber 114',
         days: ['Monday', 'Tuesday', 'Wednesday', 'Friday'],
-        timeRange: '09:00 AM - 01:00 PM',
+        timeRange: '09:00 AM - 01:00 PM IST',
         period: 'Morning'
       },
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        roomNumber: 'Cabin 110',
+        hospitalId: 'max-super-speciality-saket',
+        hospitalName: 'Max Super Speciality Hospital',
+        roomNumber: 'Room 205',
         days: ['Thursday', 'Saturday'],
-        timeRange: '02:00 PM - 06:00 PM',
+        timeRange: '02:30 PM - 06:30 PM IST',
         period: 'Afternoon'
       }
     ],
     consultationFee: {
-      inPersonFee: 130,
-      videoFee: 90,
+      inPersonFee: 1200,
+      videoFee: 850,
       followUpFreeDays: 10
     },
     reviews: [
       {
-        id: 'rev-5',
-        patientName: 'Gregory House',
-        date: '2 weeks ago',
+        id: 'rev-4',
+        patientName: 'Kailash Nath',
+        city: 'Gurugram',
+        date: '1 week ago',
         rating: 5,
         verifiedPatient: true,
         waitTime: '15 mins',
         treatmentOutcome: 'Excellent',
-        comment: 'Accurately diagnosed my meniscus tear and suggested physical therapy before any surgery. Very transparent and honest.',
-        helpfulCount: 28
+        comment: 'My mother underwent partial knee replacement under Dr. Vikram. She was walking with support on day 2 itself. Highly recommended for joint problems.',
+        helpfulCount: 52
       }
     ],
-    nextAvailableSlot: 'Tomorrow at 11:30 AM',
-    isVerified: true
+    nextAvailableSlot: 'Tomorrow at 10:15 AM IST',
+    isVerified: true,
+    isTopRated: true
   },
   {
-    id: 'doc-priya-sharma',
-    name: 'Dr. Priya Sharma, MD',
+    id: 'doc-meera-reddy',
+    name: 'Dr. Meera S. Reddy, MD, DM',
     gender: 'Female',
-    avatarUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
-    specialtyId: 'pediatrics',
-    specialtyName: 'Pediatrics & Neonatal Care',
-    qualifications: ['MBBS', 'MD (Pediatrics)', 'Fellow in Pediatric Intensive Care'],
-    experienceYears: 13,
+    avatarUrl: 'https://images.unsplash.com/photo-1594824813571-638f026385a4?auto=format&fit=crop&w=400&q=80',
+    specialtyId: 'neurology',
+    specialtyName: 'Neurology & Headache Specialist',
+    qualifications: ['MBBS (Osmania)', 'MD (Internal Medicine)', 'DM (Neurology - NIMHANS)'],
+    experienceYears: 16,
     rating: 4.9,
-    reviewCount: 230,
-    languages: ['English', 'Hindi'],
-    about: 'Beloved pediatrician dedicated to infant healthcare, immunizations, childhood infections, nutritional growth, and pediatric asthma management.',
-    primaryHospitalId: 'greenfield-childrens-womens',
+    reviewCount: 220,
+    languages: ['Telugu', 'Hindi', 'English', 'Kannada'],
+    about: 'NIMHANS alumnus with deep clinical expertise in refractory migraines, nerve compression, peripheral neuropathy, epilepsy, and Parkinson’s disease management.',
+    primaryHospitalId: 'apollo-hospital-bannerghatta',
     hospitalsServing: [
       {
-        hospitalId: 'greenfield-childrens-womens',
-        hospitalName: 'Greenfield Women & Children Care Center',
-        department: 'Pediatric Clinic',
-        roomNumber: 'Room 102, Child Wing',
-        opdDays: 'Mon - Sat',
-        consultationFee: 75
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
+        department: 'Neurosciences Department',
+        roomNumber: 'Room 408, 4th Floor',
+        opdDays: 'Mon - Fri',
+        consultationFee: 1000
       }
     ],
     timings: [
       {
-        hospitalId: 'greenfield-childrens-womens',
-        hospitalName: 'Greenfield Women & Children Care Center',
-        roomNumber: 'Room 102',
-        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        timeRange: '09:00 AM - 02:00 PM',
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
+        roomNumber: 'Room 408',
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        timeRange: '10:00 AM - 02:00 PM IST',
         period: 'Morning'
       },
       {
-        hospitalId: 'greenfield-childrens-womens',
-        hospitalName: 'Greenfield Women & Children Care Center',
-        roomNumber: 'Room 102',
-        days: ['Monday', 'Wednesday', 'Friday'],
-        timeRange: '05:00 PM - 08:00 PM',
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
+        roomNumber: 'Room 408',
+        days: ['Wednesday', 'Friday'],
+        timeRange: '05:00 PM - 07:30 PM IST',
         period: 'Evening'
       }
     ],
     consultationFee: {
-      inPersonFee: 75,
-      videoFee: 50,
+      inPersonFee: 1000,
+      videoFee: 750,
+      followUpFreeDays: 7
+    },
+    reviews: [
+      {
+        id: 'rev-5',
+        patientName: 'Deepak V.',
+        city: 'Hyderabad',
+        date: '2 weeks ago',
+        rating: 5,
+        verifiedPatient: true,
+        waitTime: '< 10 mins',
+        treatmentOutcome: 'Excellent',
+        comment: 'Suffered from chronic migraine for 3 years. Dr. Meera\'s diagnosis and preventive medication made an unbelievable difference.',
+        helpfulCount: 31
+      }
+    ],
+    nextAvailableSlot: 'Today at 05:00 PM IST',
+    isVerified: true,
+    isTopRated: true
+  },
+  {
+    id: 'doc-sneha-kulkarni',
+    name: 'Dr. Sneha Kulkarni, MD',
+    gender: 'Female',
+    avatarUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
+    specialtyId: 'pediatrics',
+    specialtyName: 'Pediatrics & Child Wellness',
+    qualifications: ['MBBS (KEM Mumbai)', 'MD (Pediatrics)', 'Fellowship in Neonatology'],
+    experienceYears: 14,
+    rating: 4.9,
+    reviewCount: 390,
+    languages: ['Marathi', 'Hindi', 'English'],
+    about: 'Compassionate child specialist focusing on infant nutrition, universal immunization, childhood asthma, recurrent cough/cold, and developmental milestones.',
+    primaryHospitalId: 'kokilaben-hospital-mumbai',
+    hospitalsServing: [
+      {
+        hospitalId: 'kokilaben-hospital-mumbai',
+        hospitalName: 'Kokilaben Dhirubhai Ambani Hospital',
+        department: 'Pediatric Clinic',
+        roomNumber: 'Room 102, Child Wing',
+        opdDays: 'Mon - Sat',
+        consultationFee: 700
+      }
+    ],
+    timings: [
+      {
+        hospitalId: 'kokilaben-hospital-mumbai',
+        hospitalName: 'Kokilaben Dhirubhai Ambani Hospital',
+        roomNumber: 'Room 102',
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        timeRange: '09:30 AM - 01:30 PM IST',
+        period: 'Morning'
+      },
+      {
+        hospitalId: 'kokilaben-hospital-mumbai',
+        hospitalName: 'Kokilaben Dhirubhai Ambani Hospital',
+        roomNumber: 'Room 102',
+        days: ['Monday', 'Wednesday', 'Friday'],
+        timeRange: '04:30 PM - 07:30 PM IST',
+        period: 'Evening'
+      }
+    ],
+    consultationFee: {
+      inPersonFee: 700,
+      videoFee: 500,
       followUpFreeDays: 7
     },
     reviews: [
       {
         id: 'rev-6',
-        patientName: 'Samantha Green',
+        patientName: 'Pooja Bhatia',
+        city: 'Mumbai',
         date: '4 days ago',
         rating: 5,
         verifiedPatient: true,
         waitTime: '< 10 mins',
         treatmentOutcome: 'Excellent',
-        comment: 'Dr. Priya made my 4-year old feel completely comfortable during vaccination. Always answers follow-up messages on the portal promptly!',
-        helpfulCount: 52
+        comment: 'Dr. Sneha is very gentle with infants. Vaccination was completely tear-free. Takes all doubts patiently.',
+        helpfulCount: 64
       }
     ],
-    nextAvailableSlot: 'Today at 05:15 PM',
+    nextAvailableSlot: 'Today at 04:45 PM IST',
     isVerified: true,
     isTopRated: true
   },
   {
-    id: 'doc-james-wilson',
-    name: 'Dr. James Wilson, MD',
+    id: 'doc-suresh-iyer',
+    name: 'Dr. Suresh Iyer, MD',
     gender: 'Male',
     avatarUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80',
     specialtyId: 'general-medicine',
-    specialtyName: 'Internal & General Medicine',
-    qualifications: ['MBBS', 'MD (Internal Medicine)', 'PG Dip in Diabetology'],
-    experienceYears: 18,
+    specialtyName: 'Internal & General Medicine, Diabetology',
+    qualifications: ['MBBS (Madras Medical College)', 'MD (Internal Medicine)', 'PG Diploma in Diabetology (UK)'],
+    experienceYears: 21,
     rating: 4.8,
-    reviewCount: 310,
-    languages: ['English'],
-    about: 'Compassionate family physician dealing with chronic diabetes, hypertension, infectious viral diseases, lipid disorders, thyroid health, and full-body health checks.',
-    primaryHospitalId: 'beacon-prime-clinic',
+    reviewCount: 480,
+    languages: ['Tamil', 'English', 'Hindi', 'Kannada'],
+    about: 'Trusted physician with 21+ years handling chronic Type-2 diabetes, hypertension, seasonal dengue/malaria/viral fevers, thyroid disorders, and routine preventive health checks.',
+    primaryHospitalId: 'manipal-hospital-hal',
     hospitalsServing: [
       {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        department: 'General OPD',
-        roomNumber: 'Cabin 1, Ground Floor',
-        opdDays: 'Mon - Fri',
-        consultationFee: 60
+        hospitalId: 'manipal-hospital-hal',
+        hospitalName: 'Manipal Hospital & Super Speciality',
+        department: 'Internal Medicine OPD',
+        roomNumber: 'Cabin 12, Ground Floor',
+        opdDays: 'Mon - Sat',
+        consultationFee: 600
       },
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        department: 'Internal Medicine Wing',
-        roomNumber: 'Room 201',
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
+        department: 'General OPD Wing',
+        roomNumber: 'Room 101',
         opdDays: 'Tue, Thu',
-        consultationFee: 70
+        consultationFee: 700
       }
     ],
     timings: [
       {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        roomNumber: 'Cabin 1',
-        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        timeRange: '08:30 AM - 01:30 PM',
+        hospitalId: 'manipal-hospital-hal',
+        hospitalName: 'Manipal Hospital & Super Speciality',
+        roomNumber: 'Cabin 12',
+        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        timeRange: '08:30 AM - 01:00 PM IST',
         period: 'Morning'
       },
       {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        roomNumber: 'Room 201',
+        hospitalId: 'apollo-hospital-bannerghatta',
+        hospitalName: 'Apollo Hospital & Heart Center',
+        roomNumber: 'Room 101',
         days: ['Tuesday', 'Thursday'],
-        timeRange: '03:00 PM - 07:00 PM',
+        timeRange: '04:00 PM - 07:30 PM IST',
         period: 'Evening'
       }
     ],
     consultationFee: {
-      inPersonFee: 60,
-      videoFee: 45,
+      inPersonFee: 600,
+      videoFee: 450,
       followUpFreeDays: 5
     },
     reviews: [
       {
         id: 'rev-7',
-        patientName: 'Alan Brody',
+        patientName: 'Girish Kumar',
+        city: 'Bengaluru',
         date: '1 week ago',
         rating: 5,
         verifiedPatient: true,
         waitTime: '10 mins',
         treatmentOutcome: 'Excellent',
-        comment: 'The go-to family doctor. Thorough diagnostic checks without pushing for unnecessary tests. Very reasonable fee.',
-        helpfulCount: 37
+        comment: 'Dr. Suresh is our family doctor for past 5 years. Controlled my HbA1c from 9.2 to 6.4 with disciplined diet and minimal medicine.',
+        helpfulCount: 42
       }
     ],
-    nextAvailableSlot: 'Today at 02:30 PM',
+    nextAvailableSlot: 'Today at 02:30 PM IST',
     isVerified: true
   },
   {
-    id: 'doc-ananya-roy',
-    name: 'Dr. Ananya Roy, MS, DNB',
+    id: 'doc-radhika-chatterjee',
+    name: 'Dr. Radhika Chatterjee, MS, DNB',
     gender: 'Female',
     avatarUrl: 'https://images.unsplash.com/photo-1594824813571-638f026385a4?auto=format&fit=crop&w=400&q=80',
     specialtyId: 'gynecology',
-    specialtyName: 'Obstetrics & Gynecology',
-    qualifications: ['MBBS', 'MS (OBG)', 'Fellow in Reproductive Medicine & Laparoscopy'],
-    experienceYears: 15,
+    specialtyName: 'Obstetrics & Gynaecology, Infertility',
+    qualifications: ['MBBS (Calcutta National Medical College)', 'MS (OBG)', 'Fellow in Reproductive Medicine'],
+    experienceYears: 16,
     rating: 4.9,
-    reviewCount: 188,
-    languages: ['English', 'Bengali', 'Hindi'],
-    about: 'Specialized in high-risk pregnancy care, PCOS/PCOD reversal programs, minimally invasive laparoscopic surgery, and adolescent gynecological health.',
-    primaryHospitalId: 'greenfield-childrens-womens',
+    reviewCount: 310,
+    languages: ['Bengali', 'Hindi', 'English'],
+    about: 'Specialist in high-risk pregnancy management, PCOS lifestyle reversal, laparoscopic ovarian cyst surgery, and pre-conception counseling.',
+    primaryHospitalId: 'max-super-speciality-saket',
     hospitalsServing: [
       {
-        hospitalId: 'greenfield-childrens-womens',
-        hospitalName: 'Greenfield Women & Children Care Center',
-        department: 'Maternal & Women Wellness',
-        roomNumber: 'Suite 205, 2nd Floor',
+        hospitalId: 'max-super-speciality-saket',
+        hospitalName: 'Max Super Speciality Hospital',
+        department: 'Women Wellness & Maternity Wing',
+        roomNumber: 'Suite 201, 2nd Floor',
         opdDays: 'Mon, Wed, Fri, Sat',
-        consultationFee: 95
-      },
-      {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        department: 'Women Health Unit',
-        roomNumber: 'Room 302',
-        opdDays: 'Tue, Thu',
-        consultationFee: 90
+        consultationFee: 900
       }
     ],
     timings: [
       {
-        hospitalId: 'greenfield-childrens-womens',
-        hospitalName: 'Greenfield Women & Children Care Center',
-        roomNumber: 'Suite 205',
+        hospitalId: 'max-super-speciality-saket',
+        hospitalName: 'Max Super Speciality Hospital',
+        roomNumber: 'Suite 201',
         days: ['Monday', 'Wednesday', 'Friday', 'Saturday'],
-        timeRange: '10:00 AM - 02:00 PM',
+        timeRange: '10:00 AM - 02:00 PM IST',
         period: 'Morning'
       },
       {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        roomNumber: 'Room 302',
+        hospitalId: 'max-super-speciality-saket',
+        hospitalName: 'Max Super Speciality Hospital',
+        roomNumber: 'Suite 201',
         days: ['Tuesday', 'Thursday'],
-        timeRange: '04:00 PM - 07:30 PM',
+        timeRange: '04:30 PM - 07:30 PM IST',
         period: 'Evening'
       }
     ],
     consultationFee: {
-      inPersonFee: 95,
-      videoFee: 65,
+      inPersonFee: 900,
+      videoFee: 650,
       followUpFreeDays: 7
     },
     reviews: [
       {
         id: 'rev-8',
-        patientName: 'Lisa Kudrow',
+        patientName: 'Rhea Sen',
+        city: 'Delhi',
         date: '1 week ago',
         rating: 5,
         verifiedPatient: true,
         waitTime: '15 mins',
         treatmentOutcome: 'Excellent',
-        comment: 'Guided me seamlessly throughout my pregnancy journey. The hospital environment was clean and token allotment was very organized.',
-        helpfulCount: 29
+        comment: 'Delivered my baby under Dr. Radhika\'s guidance. Extremely reassuring, available for emergency calls, and made the whole journey stress-free.',
+        helpfulCount: 38
       }
     ],
-    nextAvailableSlot: 'Tomorrow at 10:45 AM',
+    nextAvailableSlot: 'Tomorrow at 11:00 AM IST',
     isVerified: true,
     isTopRated: true
   },
   {
-    id: 'doc-richard-foster',
-    name: 'Dr. Richard Foster, MD, Ph.D.',
-    gender: 'Male',
-    avatarUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=400&q=80',
-    specialtyId: 'psychiatry',
-    specialtyName: 'Psychiatry & Behavioral Health',
-    qualifications: ['MBBS', 'MD (Psychiatry)', 'Ph.D. in Cognitive Neurosciences'],
-    experienceYears: 17,
-    rating: 4.9,
-    reviewCount: 142,
-    languages: ['English', 'French'],
-    about: 'Dedicated to treating anxiety disorders, adult ADHD, depressive episodes, sleep cycle disturbances, and workplace burnout through combined psychotherapy and pharmacotherapy.',
-    primaryHospitalId: 'st-jude-memorial',
-    hospitalsServing: [
-      {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        department: 'Mind Wellness Wing',
-        roomNumber: 'Suite 405 (Quiet Zone)',
-        opdDays: 'Mon - Fri',
-        consultationFee: 140
-      }
-    ],
-    timings: [
-      {
-        hospitalId: 'st-jude-memorial',
-        hospitalName: 'St. Jude Memorial Health Centre',
-        roomNumber: 'Suite 405',
-        days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        timeRange: '11:00 AM - 05:00 PM',
-        period: 'Afternoon',
-        sessionNote: 'Confidential 45-min slots'
-      }
-    ],
-    consultationFee: {
-      inPersonFee: 140,
-      videoFee: 110,
-      followUpFreeDays: 14
-    },
-    reviews: [
-      {
-        id: 'rev-9',
-        patientName: 'Michael Scott',
-        date: '3 weeks ago',
-        rating: 5,
-        verifiedPatient: true,
-        waitTime: '< 5 mins',
-        treatmentOutcome: 'Excellent',
-        comment: 'Safe, empathetic space. Dr. Foster helped me understand my panic triggers and regain sleep quality without heavy sedative dependency.',
-        helpfulCount: 45
-      }
-    ],
-    nextAvailableSlot: 'Today at 04:00 PM',
-    isVerified: true,
-    isTopRated: true
-  },
-  {
-    id: 'doc-tanya-alvarez',
-    name: 'Dr. Tanya Alvarez, MS',
-    gender: 'Female',
-    avatarUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80',
-    specialtyId: 'ophthalmology',
-    specialtyName: 'Ophthalmology & Cornea Specialist',
-    qualifications: ['MBBS', 'MS (Ophthalmology)', 'Cornea & Refractive Laser Fellowship'],
-    experienceYears: 12,
-    rating: 4.8,
-    reviewCount: 96,
-    languages: ['English', 'Spanish'],
-    about: 'Expert in LASIK, cataract phacoemulsification, computer vision syndrome, glaucoma monitoring, and diabetic retinopathy screening.',
-    primaryHospitalId: 'apollo-apex-hospital',
-    hospitalsServing: [
-      {
-        hospitalId: 'apollo-apex-hospital',
-        hospitalName: 'Apex Care Multi-Speciality Institute',
-        department: 'Advanced Eye Care Center',
-        roomNumber: 'Room 105, 1st Floor',
-        opdDays: 'Mon, Tue, Thu, Sat',
-        consultationFee: 80
-      },
-      {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        department: 'Vision Clinic',
-        roomNumber: 'Room 4',
-        opdDays: 'Wed, Fri',
-        consultationFee: 75
-      }
-    ],
-    timings: [
-      {
-        hospitalId: 'apollo-apex-hospital',
-        hospitalName: 'Apex Care Multi-Speciality Institute',
-        roomNumber: 'Room 105',
-        days: ['Monday', 'Tuesday', 'Thursday', 'Saturday'],
-        timeRange: '09:00 AM - 01:00 PM',
-        period: 'Morning'
-      },
-      {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        roomNumber: 'Room 4',
-        days: ['Wednesday', 'Friday'],
-        timeRange: '02:00 PM - 06:00 PM',
-        period: 'Afternoon'
-      }
-    ],
-    consultationFee: {
-      inPersonFee: 80,
-      videoFee: 50,
-      followUpFreeDays: 7
-    },
-    reviews: [
-      {
-        id: 'rev-10',
-        patientName: 'Karen Filipelli',
-        date: '2 weeks ago',
-        rating: 5,
-        verifiedPatient: true,
-        waitTime: '15 mins',
-        treatmentOutcome: 'Excellent',
-        comment: 'Thorough eye pressure test and computerized refraction. My eye strain headache vanished with her precise prescription.',
-        helpfulCount: 16
-      }
-    ],
-    nextAvailableSlot: 'Tomorrow at 09:30 AM',
-    isVerified: true
-  },
-  {
-    id: 'doc-samuel-choi',
-    name: 'Dr. Samuel Choi, MS (ENT)',
+    id: 'doc-amitabh-sinha',
+    name: 'Dr. Amitabh Sinha, MS (ENT)',
     gender: 'Male',
     avatarUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=400&q=80',
     specialtyId: 'ent',
-    specialtyName: 'Ear, Nose & Throat (ENT) Specialist',
-    qualifications: ['MBBS', 'MS (Otorhinolaryngology)', 'Fellow in Rhinology & Sinus Endoscopy'],
-    experienceYears: 14,
-    rating: 4.7,
-    reviewCount: 118,
-    languages: ['English', 'Korean'],
-    about: 'Specialist in chronic sinusitis, nasal polyps, tonsillitis, vertigo, hearing loss assessment, and snoring/sleep apnea evaluations.',
-    primaryHospitalId: 'beacon-prime-clinic',
+    specialtyName: 'ENT & Endoscopic Sinus Surgeon',
+    qualifications: ['MBBS', 'MS (ENT - AIIMS New Delhi)', 'Fellow in Rhinology & Vertigo'],
+    experienceYears: 15,
+    rating: 4.8,
+    reviewCount: 195,
+    languages: ['Hindi', 'English'],
+    about: 'Expert in chronic sinus congestion, allergic rhinitis, tonsil & adenoid issues, vertigo assessment, ear discharge, and snoring/sleep apnea evaluations.',
+    primaryHospitalId: 'fortis-memorial-gurugram',
     hospitalsServing: [
       {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        department: 'ENT & Endoscopy Unit',
-        roomNumber: 'Cabin 6, 1st Floor',
-        opdDays: 'Mon - Fri',
-        consultationFee: 70
-      },
-      {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
+        hospitalId: 'fortis-memorial-gurugram',
+        hospitalName: 'Fortis Memorial Research Institute (FMRI)',
         department: 'Head & Neck Surgery OPD',
-        roomNumber: 'Room 318',
-        opdDays: 'Saturday',
-        consultationFee: 85
+        roomNumber: 'Chamber 302, 3rd Floor',
+        opdDays: 'Mon - Fri',
+        consultationFee: 750
       }
     ],
     timings: [
       {
-        hospitalId: 'beacon-prime-clinic',
-        hospitalName: 'Beacon Prime Outpatient & Surgery Clinic',
-        roomNumber: 'Cabin 6',
+        hospitalId: 'fortis-memorial-gurugram',
+        hospitalName: 'Fortis Memorial Research Institute (FMRI)',
+        roomNumber: 'Chamber 302',
         days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        timeRange: '09:00 AM - 01:30 PM',
+        timeRange: '09:30 AM - 01:30 PM IST',
         period: 'Morning'
-      },
-      {
-        hospitalId: 'metro-super-speciality',
-        hospitalName: 'Metro City Super Speciality Hospital',
-        roomNumber: 'Room 318',
-        days: ['Saturday'],
-        timeRange: '10:00 AM - 03:00 PM',
-        period: 'Afternoon'
       }
     ],
     consultationFee: {
-      inPersonFee: 70,
-      videoFee: 50,
+      inPersonFee: 750,
+      videoFee: 500,
       followUpFreeDays: 5
     },
     reviews: [
       {
-        id: 'rev-11',
-        patientName: 'Tobias Fünke',
-        date: '1 month ago',
+        id: 'rev-9',
+        patientName: 'Manish Tyagi',
+        city: 'Noida',
+        date: '3 weeks ago',
         rating: 5,
         verifiedPatient: true,
         waitTime: '10 mins',
         treatmentOutcome: 'Good',
-        comment: 'Sinus endoscopy was very gentle. Fast relief from congestion with the nasal therapy regimen.',
-        helpfulCount: 14
+        comment: 'Sinus endoscopy done in the clinic was very quick and gentle. Relieved from headache within 3 days of his treatment.',
+        helpfulCount: 21
       }
     ],
-    nextAvailableSlot: 'Today at 03:00 PM',
+    nextAvailableSlot: 'Today at 03:00 PM IST',
     isVerified: true
   }
 ];

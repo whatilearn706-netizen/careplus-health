@@ -39,10 +39,10 @@ export function generateSlotsForDoctor(
   hospitalName: string,
   dateString: string
 ): DoctorSlot[] {
-  // Generate realistic morning, afternoon, evening slots
-  const morningTimes = ['09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:15 AM', '11:45 AM'];
-  const afternoonTimes = ['01:00 PM', '01:30 PM', '02:00 PM', '02:30 PM', '03:15 PM'];
-  const eveningTimes = ['04:30 PM', '05:00 PM', '05:30 PM', '06:15 PM', '06:45 PM', '07:15 PM'];
+  // Generate realistic morning, afternoon, evening slots in IST
+  const morningTimes = ['09:00 AM IST', '09:30 AM IST', '10:00 AM IST', '10:30 AM IST', '11:15 AM IST', '11:45 AM IST'];
+  const afternoonTimes = ['01:00 PM IST', '01:30 PM IST', '02:00 PM IST', '02:30 PM IST', '03:15 PM IST'];
+  const eveningTimes = ['05:00 PM IST', '05:30 PM IST', '06:00 PM IST', '06:30 PM IST', '07:15 PM IST', '07:45 PM IST'];
 
   const slots: DoctorSlot[] = [];
   let tokenCounter = 1;

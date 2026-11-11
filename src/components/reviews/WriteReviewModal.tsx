@@ -18,6 +18,7 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
   const { addDoctorReview } = useAppointment();
 
   const [patientName, setPatientName] = useState('');
+  const [city, setCity] = useState('Bengaluru');
   const [rating, setRating] = useState(5);
   const [hoverRating, setHoverRating] = useState(0);
   const [waitTime, setWaitTime] = useState('< 15 mins');
@@ -40,6 +41,7 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
 
     addDoctorReview(doctorId, {
       patientName: patientName.trim(),
+      city: city.trim() || 'India',
       rating,
       verifiedPatient: true,
       waitTime,
@@ -105,19 +107,34 @@ export const WriteReviewModal: React.FC<WriteReviewModalProps> = ({
             </div>
           </div>
 
-          {/* Patient Name */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wider">
-              Your Name / Patient Name
-            </label>
-            <input
-              type="text"
-              required
-              value={patientName}
-              onChange={(e) => setPatientName(e.target.value)}
-              placeholder="e.g. Jessica Davis"
-              className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500"
-            />
+          {/* Patient Name and City */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wider">
+                Your Name *
+              </label>
+              <input
+                type="text"
+                required
+                value={patientName}
+                onChange={(e) => setPatientName(e.target.value)}
+                placeholder="e.g. Ramesh Kumar"
+                className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1 uppercase tracking-wider">
+                Your City *
+              </label>
+              <input
+                type="text"
+                required
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="e.g. Bengaluru / Delhi"
+                className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500"
+              />
+            </div>
           </div>
 
           {/* Wait Time & Outcome */}

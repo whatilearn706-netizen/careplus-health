@@ -8,13 +8,14 @@ import {
   Building2, 
   Calendar, 
   ArrowRight,
-  Eye
+  Eye,
+  Navigation
 } from 'lucide-react';
 import { Doctor } from '../../types/doctor';
 import { useAppointment } from '../../context/AppointmentContext';
 
 interface DoctorCardProps {
-  doctor: Doctor;
+  doctor: Doctor & { nearestDistanceKm?: number };
 }
 
 export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
@@ -34,7 +35,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
               className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-slate-100 shadow-sm"
             />
             {doctor.isVerified && (
-              <span className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-sm" title="Verified Doctor">
+              <span className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5 shadow-sm" title="Verified Medical Council of India / NMC Doctor">
                 <BadgeCheck className="w-5 h-5 text-brand-600 fill-brand-50" />
               </span>
             )}
@@ -42,7 +43,10 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors cursor-pointer truncate" onClick={() => openDoctorDetail(doctor)}>
+              <h3 
+                className="text-lg font-bold text-slate-900 hover:text-brand-600 transition-colors cursor-pointer truncate" 
+                onClick={() => openDoctorDetail(doctor)}
+              >
                 {doctor.name}
               </h3>
               {doctor.isTopRated && (
@@ -60,15 +64,21 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
               {doctor.qualifications.join(' • ')}
             </p>
 
-            <div className="flex items-center gap-3 mt-2 text-xs">
+            <div className="flex items-center gap-3 mt-2 text-xs flex-wrap">
               <span className="flex items-center gap-1 font-bold text-slate-900 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/70">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 {doctor.rating}
-                <span className="text-slate-500 font-normal">({doctor.reviewCount})</span>
+                <span className="text-slate-500 font-normal">({doctor.reviewCount} reviews)</span>
               </span>
               <span className="text-slate-500 font-medium">
-                {doctor.experienceYears} Years Exp.
+                {doctor.experienceYears} Yrs Exp.
               </span>
+              {doctor.nearestDistanceKm !== undefined && (
+                <span className="flex items-center gap-1 text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200">
+                  <Navigation className="w-3 h-3 text-teal-600" />
+                  {doctor.nearestDistanceKm} km away
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -81,7 +91,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
                 <Building2 className="w-3 h-3 text-brand-500" />
                 Serving At Hospital:
               </span>
-              <span className="text-[11px] font-semibold text-brand-600">
+              <span className="text-[11px] font-semibold text-brand-700">
                 {primaryHospital.roomNumber}
               </span>
             </div>
@@ -93,36 +103,36 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor }) => {
             </p>
             {doctor.hospitalsServing.length > 1 && (
               <p className="text-[10px] text-brand-600 font-semibold mt-1">
-                + Also serving at {doctor.hospitalsServing.length - 1} other medical center(s)
+                + Also serving at {doctor.hospitalsServing.length - 1} other hospital branch
               </p>
             )}
           </div>
 
-          {/* Timing & Next Slot Badge */}
+          {/* Timing & Next Slot Badge (IST) */}
           <div className="flex items-center justify-between gap-2 text-xs bg-emerald-50/70 border border-emerald-200/80 px-3 py-2 rounded-xl text-emerald-800">
             <div className="flex items-center gap-1.5 font-medium truncate">
               <Clock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>Timings: {doctor.timings[0]?.timeRange || '09:00 AM - 01:00 PM'}</span>
+              <span>Timings: {doctor.timings[0]?.timeRange || '09:30 AM - 01:30 PM IST'}</span>
             </div>
-            <span className="shrink-0 font-bold bg-white px-2 py-0.5 rounded-md text-[11px] text-emerald-700 shadow-xs border border-emerald-200">
+            <span className="shrink-0 font-bold bg-white px-2 py-0.5 rounded-md text-[11px] text-emerald-700 shadow-2xs border border-emerald-200">
               {doctor.nextAvailableSlot}
             </span>
           </div>
         </div>
 
-        {/* Fees Breakdown */}
+        {/* Fees Breakdown in INR (₹) */}
         <div className="mt-3 flex items-center justify-between text-xs py-1">
           <div className="flex items-center gap-1.5">
             <MapPin className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-500">In-Person OPD Fee:</span>
-            <span className="font-extrabold text-slate-900">${doctor.consultationFee.inPersonFee}</span>
+            <span className="text-slate-500">In-Person OPD:</span>
+            <span className="font-extrabold text-slate-900 text-sm">₹{doctor.consultationFee.inPersonFee}</span>
           </div>
 
           {doctor.consultationFee.videoFee > 0 && (
             <div className="flex items-center gap-1 text-slate-600">
               <Video className="w-3.5 h-3.5 text-brand-500" />
               <span className="text-slate-500">Video:</span>
-              <span className="font-bold text-slate-800">${doctor.consultationFee.videoFee}</span>
+              <span className="font-bold text-slate-800">₹{doctor.consultationFee.videoFee}</span>
             </div>
           )}
         </div>

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAppointment } from '../../context/AppointmentContext';
 import { getUpcomingDays, generateSlotsForDoctor } from '../../utils/slotHelper';
+import { HOSPITALS } from '../../data/hospitals';
 
 export const BookingModal: React.FC = () => {
   const { activeDoctorForBooking, isBookingOpen, closeBooking, bookAppointment, openPass } = useAppointment();
@@ -27,7 +28,7 @@ export const BookingModal: React.FC = () => {
   const [patientName, setPatientName] = useState('');
   const [patientAge, setPatientAge] = useState<number>(28);
   const [patientGender, setPatientGender] = useState<'Male' | 'Female' | 'Other'>('Male');
-  const [patientPhone, setPatientPhone] = useState('+1 (555) 000-1234');
+  const [patientPhone, setPatientPhone] = useState('+91 98450 12345');
   const [patientEmail, setPatientEmail] = useState('');
   const [healthProblemsSummary, setHealthProblemsSummary] = useState('');
   const [formError, setFormError] = useState('');
@@ -65,6 +66,9 @@ export const BookingModal: React.FC = () => {
       return;
     }
 
+    const hospData = HOSPITALS.find((h) => h.id === currentHospital.hospitalId);
+    const resolvedAddress = hospData ? `${hospData.address}, ${hospData.city}` : currentHospital.hospitalName;
+
     const appointment = bookAppointment({
       doctorId: doctor.id,
       doctorName: doctor.name,
@@ -72,7 +76,7 @@ export const BookingModal: React.FC = () => {
       doctorAvatar: doctor.avatarUrl,
       hospitalId: currentHospital.hospitalId,
       hospitalName: currentHospital.hospitalName,
-      hospitalAddress: 'Midtown Medical Campus, Suite ' + currentHospital.roomNumber,
+      hospitalAddress: resolvedAddress,
       roomNumber: currentHospital.roomNumber,
       date: selectedDay.dateString,
       timeSlot: selectedSlot,
@@ -81,7 +85,7 @@ export const BookingModal: React.FC = () => {
       patientAge: Number(patientAge) || 25,
       patientGender,
       patientPhone: patientPhone.trim(),
-      patientEmail: patientEmail.trim() || 'patient@example.com',
+      patientEmail: patientEmail.trim() || 'patient@example.in',
       healthProblemsSummary: healthProblemsSummary.trim() || 'Routine health consultation.',
       totalFee: fee,
     });
@@ -142,7 +146,7 @@ export const BookingModal: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-slate-900">Hospital Clinic Visit</p>
-                  <p className="text-[11px] text-slate-500 font-medium">${doctor.consultationFee.inPersonFee} fee</p>
+                  <p className="text-[11px] text-slate-500 font-medium">₹{doctor.consultationFee.inPersonFee} fee</p>
                 </div>
               </button>
 
@@ -160,7 +164,7 @@ export const BookingModal: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-slate-900">HD Video Consult</p>
-                  <p className="text-[11px] text-slate-500 font-medium">${doctor.consultationFee.videoFee} fee</p>
+                  <p className="text-[11px] text-slate-500 font-medium">₹{doctor.consultationFee.videoFee} fee</p>
                 </div>
               </button>
             </div>
@@ -325,7 +329,7 @@ export const BookingModal: React.FC = () => {
                     required
                     value={patientPhone}
                     onChange={(e) => setPatientPhone(e.target.value)}
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+91 98765 43210"
                     className="w-full text-xs pl-8 pr-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-500"
                   />
                 </div>
@@ -366,7 +370,7 @@ export const BookingModal: React.FC = () => {
           <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1.5">
             <div className="flex justify-between text-slate-600">
               <span>Doctor Consultation Fee ({consultationType})</span>
-              <span className="font-semibold text-slate-900">${fee}</span>
+              <span className="font-semibold text-slate-900">₹{fee}</span>
             </div>
             <div className="flex justify-between text-slate-600">
               <span>Hospital Registration & OPD Desk Service</span>
@@ -374,7 +378,7 @@ export const BookingModal: React.FC = () => {
             </div>
             <div className="pt-2 border-t border-slate-200 flex justify-between text-sm font-bold text-slate-900">
               <span>Total Payable at Hospital:</span>
-              <span className="text-brand-600">${fee}</span>
+              <span className="text-brand-600">₹{fee}</span>
             </div>
           </div>
 

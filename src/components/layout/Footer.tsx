@@ -21,31 +21,31 @@ export const Footer: React.FC = () => {
             </p>
             <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium">
               <ShieldCheck className="w-4 h-4" />
-              <span>HIPAA & NABH Compliant Partner Network</span>
+              <span>NABH & NABL Accredited Hospital Network</span>
             </div>
           </div>
 
           {/* Emergency & Helpline */}
           <div>
             <h4 className="text-sm font-semibold text-white tracking-wide uppercase mb-3">
-              Emergency & Support
+              Emergency & Helplines (India)
             </h4>
             <ul className="space-y-2.5 text-xs text-slate-400">
               <li className="flex items-center gap-2">
                 <PhoneCall className="w-3.5 h-3.5 text-red-400" />
-                <span className="text-white font-medium">Ambulance & Trauma:</span> 911 / 102
+                <span className="text-white font-medium">National Ambulance:</span> 108 / 112
               </li>
               <li className="flex items-center gap-2">
                 <PhoneCall className="w-3.5 h-3.5 text-brand-400" />
-                <span className="text-white font-medium">CarePlus Toll-Free:</span> 1-800-555-0199
+                <span className="text-white font-medium">CarePlus Toll-Free:</span> 1800-200-5555
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-slate-400" />
-                <span>support@careplus.health</span>
+                <span>support@careplus.in</span>
               </li>
               <li className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                <span>OPD Desk Open: 7:00 AM - 9:00 PM</span>
+                <span>OPD Desk: 8:00 AM - 8:30 PM IST</span>
               </li>
             </ul>
           </div>
@@ -53,23 +53,23 @@ export const Footer: React.FC = () => {
           {/* Affiliated Hospitals */}
           <div>
             <h4 className="text-sm font-semibold text-white tracking-wide uppercase mb-3">
-              Affiliated Hospital Hubs
+              Partner Hospital Hubs
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
               <li className="hover:text-white transition-colors flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-brand-400" /> Metro City Super Speciality
+                <MapPin className="w-3 h-3 text-brand-400" /> Apollo Hospitals (Bannerghatta, BLR)
               </li>
               <li className="hover:text-white transition-colors flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-brand-400" /> Apex Care Multi-Speciality
+                <MapPin className="w-3 h-3 text-brand-400" /> Manipal Hospital (Old Airport Rd, BLR)
               </li>
               <li className="hover:text-white transition-colors flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-brand-400" /> St. Jude Memorial Centre
+                <MapPin className="w-3 h-3 text-brand-400" /> Fortis Memorial Research (Gurugram)
               </li>
               <li className="hover:text-white transition-colors flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-brand-400" /> Greenfield Children’s Hospital
+                <MapPin className="w-3 h-3 text-brand-400" /> Max Super Speciality (Saket, Delhi)
               </li>
               <li className="hover:text-white transition-colors flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-brand-400" /> Beacon Prime Outpatient
+                <MapPin className="w-3 h-3 text-brand-400" /> Kokilaben Dhirubhai Ambani (Mumbai)
               </li>
             </ul>
           </div>

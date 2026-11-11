@@ -24,8 +24,11 @@ export interface Hospital {
   id: string;
   name: string;
   city: string;
+  state: string;
   address: string;
   area: string;
+  latitude: number;
+  longitude: number;
   rating: number;
   emergencyContact: string;
   departments: string[];
@@ -39,7 +42,7 @@ export interface DoctorTiming {
   hospitalName: string;
   roomNumber: string;
   days: string[]; // e.g., ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-  timeRange: string; // e.g., "09:00 AM - 01:00 PM"
+  timeRange: string; // e.g., "09:30 AM - 01:30 PM IST"
   period: 'Morning' | 'Afternoon' | 'Evening';
   sessionNote?: string;
 }
@@ -47,6 +50,7 @@ export interface DoctorTiming {
 export interface PatientReview {
   id: string;
   patientName: string;
+  city: string;
   date: string;
   rating: number; // 1-5
   verifiedPatient: boolean;
@@ -59,12 +63,22 @@ export interface PatientReview {
 export interface DoctorSlot {
   id: string;
   date: string; // YYYY-MM-DD
-  time: string; // e.g. "09:30 AM"
+  time: string; // e.g. "09:30 AM IST"
   period: 'Morning' | 'Afternoon' | 'Evening';
   isAvailable: boolean;
   hospitalId: string;
   hospitalName: string;
-  tokenNumber: number; // e.g. 14
+  tokenNumber: number;
+}
+
+export interface HospitalAffiliation {
+  hospitalId: string;
+  hospitalName: string;
+  department: string;
+  roomNumber: string;
+  opdDays: string;
+  consultationFee: number;
+  distanceKm?: number;
 }
 
 export interface Doctor {
@@ -74,21 +88,21 @@ export interface Doctor {
   avatarUrl: string;
   specialtyId: SpecialtyId;
   specialtyName: string;
-  qualifications: string[]; // e.g. ["MBBS", "MD - Cardiology", "FACC"]
+  qualifications: string[]; // e.g. ["MBBS", "MD (AIIMS)", "DM (Cardiology)"]
   experienceYears: number;
   rating: number;
   reviewCount: number;
   languages: string[];
   about: string;
   
-  // Hospital Affiliation
+  // Hospital Affiliations
   primaryHospitalId: string;
   hospitalsServing: HospitalAffiliation[];
   
-  // Timings
+  // Timings in IST
   timings: DoctorTiming[];
   
-  // Fee
+  // Fee in INR (₹)
   consultationFee: {
     inPersonFee: number;
     videoFee: number;
@@ -99,25 +113,16 @@ export interface Doctor {
   reviews: PatientReview[];
   
   // Next available slot summary
-  nextAvailableSlot: string; // e.g., "Today at 04:30 PM"
+  nextAvailableSlot: string; // e.g., "Today at 04:30 PM IST"
   
   // Badges & certifications
   isVerified: boolean;
   isTopRated?: boolean;
 }
 
-export interface HospitalAffiliation {
-  hospitalId: string;
-  hospitalName: string;
-  department: string;
-  roomNumber: string;
-  opdDays: string;
-  consultationFee: number;
-}
-
 export interface Appointment {
   id: string;
-  tokenNumber: string; // e.g., "CP-CAR-842"
+  tokenNumber: string; // e.g., "CP-DEL-842"
   doctorId: string;
   doctorName: string;
   doctorSpecialty: string;
@@ -128,7 +133,7 @@ export interface Appointment {
   roomNumber: string;
   
   date: string; // YYYY-MM-DD
-  timeSlot: string; // e.g. "10:30 AM"
+  timeSlot: string; // e.g. "10:30 AM IST"
   type: 'In-Person' | 'Video Call';
   
   patientName: string;
@@ -138,8 +143,8 @@ export interface Appointment {
   patientEmail: string;
   healthProblemsSummary: string;
   
-  totalFee: number;
+  totalFee: number; // in ₹
   status: 'Confirmed' | 'Completed' | 'Cancelled';
   createdAt: string;
-  meetingLink?: string; // If video call
+  meetingLink?: string;
 }

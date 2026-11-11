@@ -12,7 +12,7 @@ import {
   MessageSquare,
   ShieldCheck,
   CheckCircle2,
-  DollarSign
+  IndianRupee
 } from 'lucide-react';
 import { useAppointment } from '../../context/AppointmentContext';
 import { WriteReviewModal } from '../reviews/WriteReviewModal';
@@ -103,7 +103,7 @@ export const DoctorDetailModal: React.FC = () => {
                       {hosp.department}
                     </span>
                     <span className="text-xs font-extrabold text-slate-900">
-                      ${hosp.consultationFee} Fee
+                      ₹{hosp.consultationFee} Fee
                     </span>
                   </div>
                   <h5 className="text-sm font-bold text-slate-900 mt-1">
@@ -170,23 +170,23 @@ export const DoctorDetailModal: React.FC = () => {
           {/* Consultation Fee Breakdown */}
           <div>
             <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-              <DollarSign className="w-4 h-4 text-emerald-600" />
-              Consultation Fees & Follow-up Policy
+              <IndianRupee className="w-4 h-4 text-emerald-600" />
+              Consultation Fees (INR) & Follow-up Policy
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
-                <span className="text-[11px] text-slate-500 font-medium block">In-Person OPD Visit</span>
+                <span className="text-[11px] text-slate-500 font-medium block">In-Person Hospital OPD</span>
                 <span className="text-lg font-black text-slate-900 mt-1 block">
-                  ${doctor.consultationFee.inPersonFee}
+                  ₹{doctor.consultationFee.inPersonFee}
                 </span>
                 <span className="text-[10px] text-slate-500">Includes hospital registration</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
                 <span className="text-[11px] text-slate-500 font-medium block flex items-center justify-center gap-1">
-                  <Video className="w-3 h-3 text-brand-500" /> HD Video Consult
+                  <Video className="w-3 h-3 text-brand-500" /> HD Video Teleconsult
                 </span>
                 <span className="text-lg font-black text-brand-600 mt-1 block">
-                  ${doctor.consultationFee.videoFee}
+                  ₹{doctor.consultationFee.videoFee}
                 </span>
                 <span className="text-[10px] text-slate-500">Digital prescription included</span>
               </div>
@@ -223,6 +223,9 @@ export const DoctorDetailModal: React.FC = () => {
                   <div className="flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-slate-900">{rev.patientName}</span>
+                      {rev.city && (
+                        <span className="text-slate-500 text-[11px]">({rev.city})</span>
+                      )}
                       {rev.verifiedPatient && (
                         <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded flex items-center gap-0.5">
                           <ShieldCheck className="w-3 h-3" /> Verified Patient
@@ -270,7 +273,7 @@ export const DoctorDetailModal: React.FC = () => {
               className="flex-1 sm:flex-none px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md shadow-brand-600/30 flex items-center justify-center gap-2 transition-all"
             >
               <Calendar className="w-4 h-4" />
-              <span>Book Allotment Slot (${doctor.consultationFee.inPersonFee})</span>
+              <span>Book Allotment Slot (₹{doctor.consultationFee.inPersonFee})</span>
             </button>
           </div>
         </div>
