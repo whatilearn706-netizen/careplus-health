@@ -374,7 +374,7 @@ export const BookingModal: React.FC = () => {
             </div>
             <div className="flex justify-between text-slate-600">
               <span>Hospital Registration & OPD Desk Service</span>
-              <span className="text-emerald-700 font-semibold">FREE (CarePlus Covered)</span>
+              <span className="text-emerald-700 font-semibold">FREE (Core Sec Covered)</span>
             </div>
             <div className="pt-2 border-t border-slate-200 flex justify-between text-sm font-bold text-slate-900">
               <span>Total Payable at Hospital:</span>

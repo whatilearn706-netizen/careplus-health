@@ -2,19 +2,19 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
 
-describe('CarePlus+ Healthcare Doctor Discovery & Booking Platform (India)', () => {
+describe('Core Sec Healthcare Doctor Discovery & Booking Platform (India)', () => {
   beforeEach(() => {
     localStorage.clear();
   });
 
-  it('renders header, Indian emergency hotline (108/112), and Indian doctor listings', () => {
+  it('renders header, Indian emergency hotline (109/112), and Indian doctor listings', () => {
     render(<App />);
 
     // Brand check
-    expect(screen.getAllByText(/CarePlus/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Core\s*Sec/i).length).toBeGreaterThan(0);
 
-    // Emergency hotline check (108 / 112)
-    expect(screen.getAllByText(/108/i).length).toBeGreaterThan(0);
+    // Emergency hotline check (109 / 112)
+    expect(screen.getAllByText(/109/i).length).toBeGreaterThan(0);
 
     // Search bar check
     const searchInput = screen.getByPlaceholderText(/Search Doctor name, Specialty/i);

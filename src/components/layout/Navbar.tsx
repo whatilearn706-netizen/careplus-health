@@ -34,8 +34,8 @@ export const Navbar: React.FC = () => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
             </span>
             <span className="font-semibold tracking-wide">National Emergency & Ambulance Hotline:</span>
-            <a href="tel:108" className="font-bold underline hover:text-brand-100 flex items-center gap-1 bg-red-600/60 px-1.5 py-0.5 rounded">
-              <PhoneCall className="w-3 h-3 inline" /> 108 / 112 (Toll Free)
+            <a href="tel:109" className="font-bold underline hover:text-brand-100 flex items-center gap-1 bg-red-600/60 px-1.5 py-0.5 rounded">
+              <PhoneCall className="w-3 h-3 inline" /> 109 / 112 (Toll Free)
             </a>
           </div>
           <div className="hidden md:flex items-center gap-4 text-brand-100">
@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
               </div>
               <div className="flex flex-col">
                 <span className="text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-brand-600 transition-colors">
-                  CarePlus<span className="text-brand-500 font-black">+</span>
+                  Core<span className="text-brand-500 font-black"> Sec</span>
                 </span>
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 -mt-1">
                   India Health Network
@@ -134,11 +134,11 @@ export const Navbar: React.FC = () => {
             </button>
 
             <a 
-              href="tel:108"
+              href="tel:109"
               className="ml-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition-colors flex items-center gap-1.5"
             >
               <PhoneCall className="w-3.5 h-3.5 text-red-600" />
-              <span>Ambulance 108</span>
+              <span>Ambulance 109</span>
             </a>
           </nav>
 

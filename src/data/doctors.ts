@@ -41,7 +41,7 @@ export const DOCTORS: Doctor[] = [
         days: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
         timeRange: '09:30 AM - 01:30 PM IST',
         period: 'Morning',
-        sessionNote: 'Walk-ins & CarePlus digital token priority'
+        sessionNote: 'Walk-ins & Core Sec digital token priority'
       },
       {
         hospitalId: 'apollo-hospital-bannerghatta',

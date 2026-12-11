@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
                 <HeartPulse className="w-5 h-5" />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
-                CarePlus<span className="text-brand-400">+</span>
+                Core<span className="text-brand-400"> Sec</span>
               </span>
             </div>
             <p className="text-xs leading-relaxed text-slate-400">
@@ -33,15 +33,15 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs text-slate-400">
               <li className="flex items-center gap-2">
                 <PhoneCall className="w-3.5 h-3.5 text-red-400" />
-                <span className="text-white font-medium">National Ambulance:</span> 108 / 112
+                <span className="text-white font-medium">National Ambulance:</span> 109 / 112
               </li>
               <li className="flex items-center gap-2">
                 <PhoneCall className="w-3.5 h-3.5 text-brand-400" />
-                <span className="text-white font-medium">CarePlus Toll-Free:</span> 1800-200-5555
+                <span className="text-white font-medium">Core Sec Toll-Free:</span> 1800-200-5555
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-slate-400" />
-                <span>support@careplus.in</span>
+                <span>support@coresec.in</span>
               </li>
               <li className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-emerald-400" />
@@ -80,7 +80,7 @@ export const Footer: React.FC = () => {
               Verified Allotments
             </h4>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Every token allotment issued by CarePlus+ is recognized directly at the respective hospital OPD reception desk. Consultation fees are collected with full receipt and breakdown.
+              Every token allotment issued by Core Sec is recognized directly at the respective hospital OPD reception desk. Consultation fees are collected with full receipt and breakdown.
             </p>
             <div className="mt-3 p-2.5 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] text-slate-300">
               <span className="font-semibold text-amber-300">Important Note:</span> In acute life-threatening situations (cardiac arrest, severe trauma), proceed immediately to nearest emergency room.
@@ -91,7 +91,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Credits */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            © {new Date().getFullYear()} CarePlus+ Health Network. All rights reserved.
+            © {new Date().getFullYear()} Core Sec Health Network. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-slate-300 transition-colors">Doctor Code of Conduct</a>
