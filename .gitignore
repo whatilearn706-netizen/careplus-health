@@ -7,3 +7,4 @@ dist
 .agents/
 .mcp.json
 careplus-/
+.env*
